@@ -1,0 +1,25 @@
+subpop,treatment_combo,cluster
+"{'IsDiagnosedAsthma': 0.0, 'IsDiagnosedDiabetes': 0.0, 'Region': 'South', 'MaritalStatus': 'NeverMarried', 'DoesDoctorRecommendExercise': 0.0}","(('CurrentlySmoke', 0),)",9
+"{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'Region': 'South', 'DoesDoctorRecommendExercise': 0.0}","(('CurrentlySmoke', 0),)",9
+"{'MaritalStatus': 'NeverMarried', 'Region': 'South', 'DoesDoctorRecommendExercise': 0.0}","(('CurrentlySmoke', 0),)",9
+"{'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedDiabetes': 0.0, 'Region': 'South', 'MaritalStatus': 'NeverMarried'}","(('CurrentlySmoke', 0),)",9
+"{'DoesDoctorRecommendExercise': 0.0, 'Race': 'White', 'IsDiagnosedAsthma': 0.0, 'MaritalStatus': 'NeverMarried', 'Age': '<30.00'}","(('HoldHealthInsurance', 1),)",7
+"{'Race': 'White', 'Age': '<30.00', 'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedAsthma': 0.0, 'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",7
+"{'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedAsthma': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",2
+"{'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedDiabetes': 0.0, 'IsDiagnosedAsthma': 0.0, 'MaritalStatus': 'NeverMarried', 'IsBornInUSA': 1.0}","(('HoldHealthInsurance', 1),)",3
+"{'MaritalStatus': 'NeverMarried', 'Age': '<30.00', 'IsDiagnosedAsthma': 0.0, 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 0.0, 'IsBornInUSA': 1.0, 'Race': 'White'}","(('IsWorking', 'ActivelyWorking'),)",8
+"{'IsDiagnosedAsthma': 0.0, 'MaritalStatus': 'NeverMarried', 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 0.0}","(('HoldHealthInsurance', 1),)",2
+"{'IsBornInUSA': 1.0, 'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedAsthma': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",3
+"{'DoesDoctorRecommendExercise': 0.0, 'Race': 'White', 'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'NeverMarried', 'Age': '<30.00'}","(('HoldHealthInsurance', 2),)",7
+"{'MaritalStatus': 'NeverMarried', 'Race': 'White', 'Age': '<30.00', 'DoesDoctorRecommendExercise': 0.0}","(('HoldHealthInsurance', 1),)",7
+"{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'DoesDoctorRecommendExercise': 0.0, 'Race': 'White'}","(('HoldHealthInsurance', 3),)",5
+"{'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'NeverMarried', 'DoesDoctorRecommendExercise': 0.0}","(('HoldHealthInsurance', 1),)",2
+"{'DoesDoctorRecommendExercise': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",2
+"{'Race': 'White', 'DoesDoctorRecommendExercise': 0.0, 'IsDiagnosedAsthma': 0.0, 'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 3),)",5
+"{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'Age': '<30.00', 'Race': 'White'}","(('HoldHealthInsurance', 3),)",6
+"{'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0}","(('Exercise', 0.0),)",10
+"{'MaritalStatus': 'NeverMarried', 'Age': '<30.00', 'IsDiagnosedDiabetes': 0.0, 'IsDiagnosedAsthma': 0.0, 'Race': 'White'}","(('HoldHealthInsurance', 3),)",6
+"{'MaritalStatus': 'NeverMarried', 'IsBornInUSA': 1.0, 'DoesDoctorRecommendExercise': 0.0}","(('HoldHealthInsurance', 1),)",4
+"{'IsBornInUSA': 1.0, 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",4
+"{'IsBornInUSA': 1.0, 'IsDiagnosedAsthma': 0.0, 'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'NeverMarried'}","(('HoldHealthInsurance', 1),)",1
+"{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'IsBornInUSA': 1.0}","(('HoldHealthInsurance', 1),)",1

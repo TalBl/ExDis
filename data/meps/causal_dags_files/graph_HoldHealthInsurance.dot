@@ -1,0 +1,32 @@
+strict digraph "G" {
+Age;
+MaritalStatus;
+IsWorking;
+Race;
+HoldHealthInsurance;
+DoesDoctorRecommendExercise;
+Region;
+IsBornInUSA;
+FeltNervous;
+Exercise;
+CurrentlySmoke;
+TempTreatment;
+Age -> MaritalStatus;
+Age -> IsWorking;
+MaritalStatus -> IsWorking;
+MaritalStatus -> FeltNervous;
+IsWorking -> CurrentlySmoke;
+IsWorking -> HoldHealthInsurance;
+Race -> HoldHealthInsurance;
+Race -> DoesDoctorRecommendExercise;
+HoldHealthInsurance -> FeltNervous;
+HoldHealthInsurance -> TempTreatment;
+DoesDoctorRecommendExercise -> Exercise;
+Region -> HoldHealthInsurance;
+Region -> DoesDoctorRecommendExercise;
+IsBornInUSA -> HoldHealthInsurance;
+IsBornInUSA -> DoesDoctorRecommendExercise;
+Exercise -> FeltNervous;
+CurrentlySmoke -> FeltNervous;
+TempTreatment -> FeltNervous;
+}

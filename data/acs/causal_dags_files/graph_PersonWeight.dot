@@ -1,0 +1,38 @@
+strict digraph "G" {
+Age;
+Sex;
+Region;
+TotalPersonEarnings;
+HealthInsuranceCoverageRecode;
+WorkedLastWeek;
+SchoolEnrollment;
+EducationalAttainment;
+RaceEthnicity;
+TemporaryAbsenceFromWork;
+GaveBirthWithinPastYear;
+LanguageOtherThanEnglishSpokenAtHome;
+StateCode;
+RelatedChild;
+Nativity;
+CitizenshipStatus;
+TempTreatment;
+Age -> SchoolEnrollment;
+Sex -> GaveBirthWithinPastYear;
+Sex -> TotalPersonEarnings;
+Region -> TotalPersonEarnings;
+TotalPersonEarnings -> HealthInsuranceCoverageRecode;
+WorkedLastWeek -> TotalPersonEarnings;
+SchoolEnrollment -> WorkedLastWeek;
+EducationalAttainment -> TotalPersonEarnings;
+EducationalAttainment -> HealthInsuranceCoverageRecode;
+RaceEthnicity -> EducationalAttainment;
+RaceEthnicity -> HealthInsuranceCoverageRecode;
+TemporaryAbsenceFromWork -> WorkedLastWeek;
+GaveBirthWithinPastYear -> HealthInsuranceCoverageRecode;
+LanguageOtherThanEnglishSpokenAtHome -> EducationalAttainment;
+StateCode -> Region;
+RelatedChild -> HealthInsuranceCoverageRecode;
+Nativity -> CitizenshipStatus;
+CitizenshipStatus -> HealthInsuranceCoverageRecode;
+TempTreatment -> HealthInsuranceCoverageRecode;
+}

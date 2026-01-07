@@ -1,0 +1,27 @@
+strict digraph  {
+Gender;
+YearsCodingProf;
+Hobby;
+Age;
+EducationParents;
+RaceEthnicity_WhiteorofEuropeandescent;
+Country;
+ConvertedSalary;
+Gender -> YearsCodingProf;
+Gender -> Hobby;
+Gender -> ConvertedSalary;
+YearsCodingProf -> ConvertedSalary;
+Hobby -> ConvertedSalary;
+Age -> YearsCodingProf;
+Age -> Hobby;
+Age -> ConvertedSalary;
+EducationParents -> YearsCodingProf;
+EducationParents -> Hobby;
+EducationParents -> ConvertedSalary;
+RaceEthnicity_WhiteorofEuropeandescent -> YearsCodingProf;
+RaceEthnicity_WhiteorofEuropeandescent -> Hobby;
+RaceEthnicity_WhiteorofEuropeandescent -> ConvertedSalary;
+Country -> YearsCodingProf;
+Country -> Hobby;
+Country -> ConvertedSalary;
+}

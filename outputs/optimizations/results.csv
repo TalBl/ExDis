@@ -1,0 +1,16 @@
+dataset,runtime,method
+so,1205,No Optimizations
+meps,22,No Optimizations
+acs,5653,No Optimizations
+so,331,NoParallel
+meps,10,NoParallel
+acs,4062,NoParallel
+so,121,NoCache
+meps,11,NoCache
+acs,1365,NoCache
+so,76,All
+meps,9,All
+acs,1297,All
+so,118,NoClustering
+meps,11,NoClustering
+acs,1566,NoClustering

@@ -1,0 +1,12 @@
+strict digraph "G" {
+Sex;
+TotalPersonEarnings;
+HealthInsuranceCoverageRecode;
+MaritalStatus;
+EducationalAttainment;
+WithADisability;
+Sex -> TotalPersonEarnings;
+TotalPersonEarnings -> HealthInsuranceCoverageRecode;
+EducationalAttainment -> TotalPersonEarnings;
+EducationalAttainment -> HealthInsuranceCoverageRecode;
+}

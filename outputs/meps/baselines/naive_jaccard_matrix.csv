@@ -1,0 +1,3 @@
+"","{'DoesDoctorRecommendExercise': 0.0, 'IsBornInUSA': 1.0, 'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0}","{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'Age': '<30.00', 'Race': 'White', 'IsDiagnosedDiabetes': 0.0}"
+"{'DoesDoctorRecommendExercise': 0.0, 'IsBornInUSA': 1.0, 'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0}",1.0,0.3347
+"{'MaritalStatus': 'NeverMarried', 'IsDiagnosedAsthma': 0.0, 'Age': '<30.00', 'Race': 'White', 'IsDiagnosedDiabetes': 0.0}",0.3347,1.0

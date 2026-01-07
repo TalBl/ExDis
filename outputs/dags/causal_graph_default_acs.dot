@@ -1,0 +1,19 @@
+strict digraph  {
+MaritalStatus;
+TotalPersonEarnings;
+EducationalAttainment;
+WithADisability;
+Sex;
+HealthInsuranceCoverageRecode;
+MaritalStatus -> TotalPersonEarnings;
+MaritalStatus -> EducationalAttainment;
+MaritalStatus -> HealthInsuranceCoverageRecode;
+TotalPersonEarnings -> HealthInsuranceCoverageRecode;
+EducationalAttainment -> HealthInsuranceCoverageRecode;
+WithADisability -> TotalPersonEarnings;
+WithADisability -> EducationalAttainment;
+WithADisability -> HealthInsuranceCoverageRecode;
+Sex -> TotalPersonEarnings;
+Sex -> EducationalAttainment;
+Sex -> HealthInsuranceCoverageRecode;
+}

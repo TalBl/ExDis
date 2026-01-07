@@ -1,0 +1,22 @@
+digraph  {
+dpi=200;
+fontsize=18;
+0 [label=TotalPersonEarnings];
+1 [label=EducationalAttainment];
+2 [label=MaritalStatus];
+3 [label=WithADisability];
+4 [label=Sex];
+5 [label=HealthInsuranceCoverageRecode];
+TotalPersonEarnings -> EducationalAttainment  [arrowhead=normal, arrowtail=none, dir=both];
+MaritalStatus -> TotalPersonEarnings  [arrowhead=normal, arrowtail=odot, dir=both];
+MaritalStatus -> TotalPersonEarnings  [arrowhead=normal, arrowtail=odot, dir=both];
+TotalPersonEarnings -> MaritalStatus  [arrowhead=normal, arrowtail=odot, dir=both];
+HealthInsuranceCoverageRecode -> TotalPersonEarnings  [arrowhead=normal, arrowtail=odot, dir=both];
+MaritalStatus -> EducationalAttainment  [arrowhead=normal, arrowtail=none, dir=both];
+EducationalAttainment -> MaritalStatus  [arrowhead=normal, arrowtail=odot, dir=both];
+HealthInsuranceCoverageRecode -> EducationalAttainment  [arrowhead=normal, arrowtail=none, dir=both];
+MaritalStatus -> MaritalStatus  [arrowhead=normal, arrowtail=odot, dir=both];
+MaritalStatus -> HealthInsuranceCoverageRecode  [arrowhead=odot, arrowtail=odot, dir=both];
+MaritalStatus -> MaritalStatus  [arrowhead=normal, arrowtail=odot, dir=both];
+HealthInsuranceCoverageRecode -> MaritalStatus  [arrowhead=normal, arrowtail=odot, dir=both];
+}

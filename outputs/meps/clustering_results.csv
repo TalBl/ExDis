@@ -1,0 +1,6 @@
+subpop,treatment_combo,ate1,ate2,score,cluster
+"{'Age': '<30.00', 'Race': 'White', 'DoesDoctorRecommendExercise': 0.0, 'MaritalStatus': 'NeverMarried'}","(('Exercise', 0.0),)",0.2852672387871431,0.1763067934401158,0.1089604453470273,1
+"{'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'Divorced', 'IsBornInUSA': 1.0, 'Race': 'White'}","(('CurrentlySmoke', 0),)",0.1812000822312534,0.1031630004341748,0.0780370817970785,8
+"{'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0, 'IsBornInUSA': 1.0}","(('CurrentlySmoke', 0),)",0.1553671387198154,0.0861999159499938,0.0691672227698215,4
+"{'MaritalStatus': 'NeverMarried', 'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0}","(('Exercise', 0.0),)",0.1650673805999785,0.1145532082790022,0.0505141723209762,5
+"{'Region': 'West', 'IsBornInUSA': 1.0, 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 1.0, 'Race': 'White'}","(('Exercise', 0.0),)",0.1453781940578142,0.1029958751538227,0.0423823189039915,9

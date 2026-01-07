@@ -1,0 +1,30 @@
+digraph  {
+dpi=200;
+fontsize=18;
+0 [label=YearsCodingProf];
+1 [label=Hobby];
+2 [label=Gender];
+3 [label=Age];
+4 [label=EducationParents];
+5 [label=RaceEthnicity_WhiteorofEuropeandescent];
+6 [label=Country];
+7 [label=ConvertedSalary];
+YearsCodingProf -> Gender  [arrowhead=normal, arrowtail=normal, dir=both];
+YearsCodingProf -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+YearsCodingProf -> RaceEthnicity_WhiteorofEuropeandescent  [arrowhead=normal, arrowtail=normal, dir=both];
+YearsCodingProf -> ConvertedSalary  [arrowhead=normal, arrowtail=normal, dir=both];
+Hobby -> Gender  [arrowhead=normal, arrowtail=odot, dir=both];
+Hobby -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+Hobby -> RaceEthnicity_WhiteorofEuropeandescent  [arrowhead=normal, arrowtail=odot, dir=both];
+Gender -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+EducationParents -> Gender  [arrowhead=normal, arrowtail=odot, dir=both];
+Gender -> Country  [arrowhead=normal, arrowtail=normal, dir=both];
+EducationParents -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+RaceEthnicity_WhiteorofEuropeandescent -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+Country -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+ConvertedSalary -> Age  [arrowhead=normal, arrowtail=odot, dir=both];
+EducationParents -> Country  [arrowhead=normal, arrowtail=odot, dir=both];
+RaceEthnicity_WhiteorofEuropeandescent -> Country  [arrowhead=normal, arrowtail=normal, dir=both];
+ConvertedSalary -> RaceEthnicity_WhiteorofEuropeandescent  [arrowhead=normal, arrowtail=odot, dir=both];
+Country -> ConvertedSalary  [arrowhead=normal, arrowtail=normal, dir=both];
+}

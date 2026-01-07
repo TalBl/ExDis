@@ -1,0 +1,27 @@
+node_modules
+.idea
+__pycache__
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Project specific
+thesis/
+
+# Large data files
+outputs/acs/
+data/meps/h181.csv
+data/meps/meps_raw_data.csv
+data/so/2018_data.csv
+data/so/so_raw_data.csv

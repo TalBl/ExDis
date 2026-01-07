@@ -1,0 +1,9 @@
+dataset,dowhy_method,score,naive_score,norm_score,runtime
+so,backdoor.linear_regression,0.1503,0.2726,0.55,52
+so,backdoor.propensity_score_matching,2.589,2.8131,0.92,67379
+so,backdoor.propensity_score_weighting,0.1601,0.17024,0.94,4655.21
+meps,backdoor.linear_regression,0.1788,0.1788,1,11
+meps,backdoor.propensity_score_matching,0.0114,0.01142,1,7265
+meps,backdoor.propensity_score_weighting,0.4083,0.4083,1,1070.76
+so,propensity_score_stratification,0.1125,0.1125,1,4870
+meps,propensity_score_stratification,0,0,0,331

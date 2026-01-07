@@ -1,0 +1,27 @@
+subpop,treatment_combo,cluster
+"{'Gender': 'Male', 'Age': '18 - 24 years old', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('Exercise', '3 - 4 times per week'),)",9
+"{'Age': '18 - 24 years old', 'Gender': 'Male'}","(('YearsCodingProf', '3-5 years'),)",10
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'SexualOrientation': 'Straight or heterosexual', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",1
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'Gender': 'Male', 'SexualOrientation': 'Straight or heterosexual'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",1
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('Exercise', '3 - 4 times per week'),)",1
+"{'SexualOrientation': 'Straight or heterosexual', 'EducationParents': 'Master’s degree (MA, MS, M.Eng., MBA, etc.)', 'Age': '25 - 34 years old', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('Hobby', 'No'),)",8
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Gender': 'Male', 'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",1
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Age': '25 - 34 years old', 'EducationParents': 'Master’s degree (MA, MS, M.Eng., MBA, etc.)'}","(('Hobby', 'No'),)",8
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'SexualOrientation': 'Straight or heterosexual'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",2
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",2
+"{'SexualOrientation': 'Straight or heterosexual', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('Exercise', '3 - 4 times per week'),)",3
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'Gender': 'Male'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",2
+{'RaceEthnicity_WhiteorofEuropeandescent': 1.0},"(('Exercise', '3 - 4 times per week'),)",3
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Gender': 'Male', 'SexualOrientation': 'Straight or heterosexual'}","(('Exercise', '3 - 4 times per week'),)",3
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'SexualOrientation': 'Straight or heterosexual', 'Age': '25 - 34 years old'}","(('Exercise', '3 - 4 times per week'),)",5
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'SexualOrientation': 'Straight or heterosexual', 'Gender': 'Male'}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",2
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Gender': 'Male'}","(('Exercise', '3 - 4 times per week'),)",3
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Gender': 'Male', 'SexualOrientation': 'Straight or heterosexual', 'Age': '25 - 34 years old'}","(('Exercise', '3 - 4 times per week'),)",5
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Gender': 'Male', 'Age': '25 - 34 years old'}","(('Exercise', '3 - 4 times per week'),)",5
+"{'EducationParents': 'Bachelor’s degree (BA, BS, B.Eng., etc.)', 'Gender': 'Male', 'Age': '25 - 34 years old'}","(('CompanySize', '100 to 499 employees'),)",7
+"{'RaceEthnicity_WhiteorofEuropeandescent': 1.0, 'Age': '25 - 34 years old'}","(('Exercise', '3 - 4 times per week'),)",5
+"{'Age': '25 - 34 years old', 'EducationParents': 'Bachelor’s degree (BA, BS, B.Eng., etc.)'}","(('CompanySize', '100 to 499 employees'),)",7
+{'Gender': 'Male'},"(('Exercise', '3 - 4 times per week'),)",4
+"{'Gender': 'Male', 'Age': '25 - 34 years old'}","(('Exercise', '3 - 4 times per week'),)",6
+"{'Age': '25 - 34 years old', 'SexualOrientation': 'Straight or heterosexual'}","(('Exercise', '3 - 4 times per week'),)",6
+{'Age': '25 - 34 years old'},"(('Exercise', '3 - 4 times per week'),)",6

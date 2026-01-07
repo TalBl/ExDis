@@ -1,0 +1,6 @@
+"","{'Age': '<30.00', 'Race': 'White', 'DoesDoctorRecommendExercise': 0.0, 'MaritalStatus': 'NeverMarried'}","{'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'Divorced', 'IsBornInUSA': 1.0, 'Race': 'White'}","{'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0, 'IsBornInUSA': 1.0}","{'MaritalStatus': 'NeverMarried', 'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0}","{'Region': 'West', 'IsBornInUSA': 1.0, 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 1.0, 'Race': 'White'}"
+"{'Age': '<30.00', 'Race': 'White', 'DoesDoctorRecommendExercise': 0.0, 'MaritalStatus': 'NeverMarried'}",1.0,0.0,0.0,0.0,0.0
+"{'IsDiagnosedDiabetes': 0.0, 'MaritalStatus': 'Divorced', 'IsBornInUSA': 1.0, 'Race': 'White'}",0.0,1.0,0.0497,0.0,0.0673
+"{'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0, 'IsBornInUSA': 1.0}",0.0,0.0497,1.0,0.2978,0.065
+"{'MaritalStatus': 'NeverMarried', 'Age': '30.00-42.00', 'IsDiagnosedDiabetes': 0.0}",0.0,0.0,0.2978,1.0,0.0208
+"{'Region': 'West', 'IsBornInUSA': 1.0, 'IsDiagnosedDiabetes': 0.0, 'DoesDoctorRecommendExercise': 1.0, 'Race': 'White'}",0.0,0.0673,0.065,0.0208,1.0

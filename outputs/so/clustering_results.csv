@@ -1,0 +1,6 @@
+subpop,treatment_combo,ate1,ate2,score,cluster
+"{'EducationParents': 'Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)', 'SexualOrientation': 'Straight or heterosexual', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('HopeFiveYears', 'Working as an engineering manager or other functional manager'),)",156722.89084956728,31317.95802414567,0.0627024664127108,6
+"{'Gender': 'Male', 'Age': '18 - 24 years old', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('YearsCodingProf', '3-5 years'),)",76579.22393946815,24448.00734827559,0.0260656082955962,9
+"{'Gender': 'Male', 'EducationParents': 'Bachelor’s degree (BA, BS, B.Eng., etc.)', 'Age': '25 - 34 years old'}","(('CompanySize', '100 to 499 employees'),)",70069.95566956642,19933.804100572568,0.0250680757844969,1
+"{'SexualOrientation': 'Straight or heterosexual', 'Age': '25 - 34 years old', 'EducationParents': 'Master’s degree (MA, MS, M.Eng., MBA, etc.)', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('Hobby', 'No'),)",83766.31118728057,43867.18178117639,0.019949564703052,2
+"{'Age': '25 - 34 years old', 'RaceEthnicity_WhiteorofEuropeandescent': 1.0}","(('YearsCodingProf', '6-8 years'),)",43766.02638593978,10571.219844314022,0.0165974032708128,3

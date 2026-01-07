@@ -1,0 +1,26 @@
+strict digraph  {
+TotalPersonEarnings;
+PersonWeight;
+HealthInsuranceCoverageRecode;
+WorkedLastWeek;
+EducationalAttainment;
+RaceEthnicity;
+TemporaryAbsenceFromWork;
+GaveBirthWithinPastYear;
+WidowedInThePast12Months;
+StateCode;
+GeorgraphicDivision;
+RelatedChild;
+TotalPersonEarnings -> HealthInsuranceCoverageRecode;
+PersonWeight -> HealthInsuranceCoverageRecode;
+WorkedLastWeek -> TotalPersonEarnings;
+EducationalAttainment -> TotalPersonEarnings;
+EducationalAttainment -> HealthInsuranceCoverageRecode;
+RaceEthnicity -> EducationalAttainment;
+RaceEthnicity -> HealthInsuranceCoverageRecode;
+TemporaryAbsenceFromWork -> WorkedLastWeek;
+GaveBirthWithinPastYear -> HealthInsuranceCoverageRecode;
+WidowedInThePast12Months -> HealthInsuranceCoverageRecode;
+GeorgraphicDivision -> HealthInsuranceCoverageRecode;
+RelatedChild -> HealthInsuranceCoverageRecode;
+}

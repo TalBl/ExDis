@@ -1,0 +1,18 @@
+strict digraph "G" {
+Gender;
+ConvertedSalary;
+Age;
+YearsCodingProf;
+RaceEthnicity_WhiteorofEuropeandescent;
+Country;
+EducationParents;
+Hobby;
+Gender -> ConvertedSalary;
+Age -> YearsCodingProf;
+Age -> ConvertedSalary;
+YearsCodingProf -> ConvertedSalary;
+RaceEthnicity_WhiteorofEuropeandescent -> ConvertedSalary;
+Country -> ConvertedSalary;
+EducationParents -> ConvertedSalary;
+Hobby -> YearsCodingProf;
+}
