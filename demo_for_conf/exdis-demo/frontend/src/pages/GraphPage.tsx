@@ -228,6 +228,10 @@ export function GraphPage() {
     setIsLoading,
     setError,
     isLoading,
+    analysisParams,
+    setCurrentJob,
+    setExplanations,
+    setSelectedExplanation,
   } = useStore();
 
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -389,17 +393,21 @@ export function GraphPage() {
     }
   }, [session, setDAG, setIsLoading, setError]);
 
-  const handleSaveDAG = useCallback(async () => {
+  const handleRunAnalysis = useCallback(async () => {
     if (!session || !dag) return;
 
     setIsLoading(true);
     setError(null);
     setWarnings([]);
+    setExplanations([]);
+    setSelectedExplanation(null);
 
     try {
+      // First save the DAG
       const result = await api.saveDAG(session.session_id, dag.nodes, dag.edges);
       if (!result.is_acyclic) {
         setWarnings(result.warnings);
+        setIsLoading(false);
         return;
       }
 
@@ -413,14 +421,23 @@ export function GraphPage() {
         // Continue anyway - this is not critical
       }
 
+      // Now run the analysis
+      const jobParams = {
+        ...analysisParams,
+        scenario: 'no_filter' as const,
+      };
+      const job = await api.createExDisJob(session.session_id, jobParams);
+      setCurrentJob(job);
+
+      // Navigate to explanations page to show results
       setCurrentStep('explanations');
     } catch (err) {
-      setError('Failed to save DAG');
-      console.error('DAG save error:', err);
+      setError('Failed to run analysis');
+      console.error('Analysis error:', err);
     } finally {
       setIsLoading(false);
     }
-  }, [session, dag, setCurrentStep, setIsLoading, setError, datasetInfo]);
+  }, [session, dag, analysisParams, setCurrentStep, setIsLoading, setError, setCurrentJob, setExplanations, setSelectedExplanation]);
 
   return (
     <div className="space-y-6">
@@ -614,11 +631,11 @@ export function GraphPage() {
           ← Back: Features
         </button>
         <button
-          onClick={handleSaveDAG}
+          onClick={handleRunAnalysis}
           disabled={isLoading}
           className="btn btn-primary"
         >
-          {isLoading ? 'Saving...' : 'Next: Run Analysis →'}
+          {isLoading ? 'Running Analysis...' : 'Run Analysis →'}
         </button>
       </div>
     </div>

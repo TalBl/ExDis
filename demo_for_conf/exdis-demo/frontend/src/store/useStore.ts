@@ -14,7 +14,15 @@ import type {
   ExplanationDetail,
   WizardStep,
   FeatureConfig,
+  GroupDefinition,
 } from '../types';
+
+// Analysis parameters type
+interface AnalysisParams {
+  k: number;
+  threshold_support: number;
+  jaccard_threshold: number;
+}
 
 interface AppState {
   // Session
@@ -59,6 +67,13 @@ interface AppState {
   setFeatureConfigs: (configs: FeatureConfig[]) => void;
   toggleFeatureMutability: (featureName: string) => void;
 
+  // Analysis parameters
+  analysisParams: AnalysisParams;
+  setAnalysisParams: (params: Partial<AnalysisParams>) => void;
+
+  // Group swap functionality
+  swapGroups: () => void;
+
   // Loading states
   isLoading: boolean;
   setIsLoading: (loading: boolean) => void;
@@ -82,6 +97,11 @@ const initialState = {
   selectedExplanation: null,
   currentStep: 'welcome' as WizardStep,
   featureConfigs: [],
+  analysisParams: {
+    k: 5,
+    threshold_support: 0.05,
+    jaccard_threshold: 0.55,
+  },
   isLoading: false,
   error: null,
 };
@@ -200,6 +220,23 @@ export const useStore = create<AppState>((set, get) => ({
           ? { ...c, mutability: c.mutability === 'mutable' ? 'immutable' : 'mutable' }
           : c
       ),
+    });
+  },
+
+  setAnalysisParams: (params) => {
+    const current = get().analysisParams;
+    set({ analysisParams: { ...current, ...params } });
+  },
+
+  swapGroups: () => {
+    const current = get().config;
+    if (!current) return;
+    set({
+      config: {
+        ...current,
+        group_a: current.group_b,
+        group_b: current.group_a,
+      },
     });
   },
 

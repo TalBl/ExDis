@@ -7,7 +7,6 @@ import type {
   ExplanationDetail,
   SimulationResult,
   SubpopulationCondition,
-  ScenarioFilter,
 } from '../types';
 
 // Helper to detect if dataset uses percentages (like MEPS) vs currency (like SO)
@@ -28,7 +27,7 @@ const formatValue = (value: number, datasetName?: string): string => {
 // Format disparity value (difference)
 const formatDisparity = (value: number, datasetName?: string): string => {
   if (isPercentageDataset(datasetName)) {
-    return `${value.toFixed(1)} pp`; // percentage points
+    return `${value.toFixed(1)}%`;
   }
   return `$${value.toLocaleString()}`;
 };
@@ -395,7 +394,7 @@ function EditableConditionsPanel({
 
 
 // Disparity Bar Chart Component
-function DisparityChart({ data, datasetName }: { data: ExplanationDetail['disparity_data']; datasetName?: string }) {
+function DisparityChart({ data, datasetName, groupAName, groupBName, outcomeColumn }: { data: ExplanationDetail['disparity_data']; datasetName?: string; groupAName?: string; groupBName?: string; outcomeColumn?: string }) {
   // Safety checks for undefined values
   if (!data) return null;
 
@@ -409,13 +408,20 @@ function DisparityChart({ data, datasetName }: { data: ExplanationDetail['dispar
   const maxValue = Math.max(globalA, globalB, localA, localB);
   const scale = maxValue > 0 ? 100 / maxValue : 1;
 
+  const labelA = groupAName || 'Group A';
+  const labelB = groupBName || 'Group B';
+  const outcomeLabel = outcomeColumn ? `${outcomeColumn} Average` : 'Outcome Average';
+
   return (
     <div className="space-y-4">
       <div>
-        <h4 className="text-sm font-medium text-gray-700 mb-2">Global (All Data)</h4>
+        <div className="flex items-center justify-between mb-2">
+          <h4 className="text-sm font-medium text-gray-700">Global (All Data)</h4>
+          <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2 py-0.5 rounded">{outcomeLabel}</span>
+        </div>
         <div className="space-y-2">
           <div className="flex items-center">
-            <span className="w-20 text-sm text-gray-600">Group A</span>
+            <span className="w-24 text-sm text-gray-600 truncate" title={labelA}>{labelA}</span>
             <div className="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
               <div
                 className="bg-blue-500 h-full rounded-full transition-all"
@@ -427,7 +433,7 @@ function DisparityChart({ data, datasetName }: { data: ExplanationDetail['dispar
             </span>
           </div>
           <div className="flex items-center">
-            <span className="w-20 text-sm text-gray-600">Group B</span>
+            <span className="w-24 text-sm text-gray-600 truncate" title={labelB}>{labelB}</span>
             <div className="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
               <div
                 className="bg-green-500 h-full rounded-full transition-all"
@@ -445,12 +451,13 @@ function DisparityChart({ data, datasetName }: { data: ExplanationDetail['dispar
       </div>
 
       <div>
-        <h4 className="text-sm font-medium text-gray-700 mb-2">
-          Local (Subpopulation)
-        </h4>
+        <div className="flex items-center justify-between mb-2">
+          <h4 className="text-sm font-medium text-gray-700">Local (Subpopulation)</h4>
+          <span className="text-xs font-medium text-primary-600 bg-primary-50 px-2 py-0.5 rounded">{outcomeLabel}</span>
+        </div>
         <div className="space-y-2">
           <div className="flex items-center">
-            <span className="w-20 text-sm text-gray-600">Group A</span>
+            <span className="w-24 text-sm text-gray-600 truncate" title={labelA}>{labelA}</span>
             <div className="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
               <div
                 className="bg-blue-600 h-full rounded-full transition-all"
@@ -462,7 +469,7 @@ function DisparityChart({ data, datasetName }: { data: ExplanationDetail['dispar
             </span>
           </div>
           <div className="flex items-center">
-            <span className="w-20 text-sm text-gray-600">Group B</span>
+            <span className="w-24 text-sm text-gray-600 truncate" title={labelB}>{labelB}</span>
             <div className="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
               <div
                 className="bg-green-600 h-full rounded-full transition-all"
@@ -742,12 +749,20 @@ function ExplanationCard({
   isSelected,
   onClick,
   datasetName,
+  groupAName,
+  groupBName,
 }: {
   explanation: ExplanationSummary;
   isSelected: boolean;
   onClick: () => void;
   datasetName?: string;
+  groupAName?: string;
+  groupBName?: string;
 }) {
+  // Replace "Group A" and "Group B" in disparity_direction with friendly names
+  const friendlyDirection = explanation.disparity_direction
+    .replace(/Group A/gi, groupAName || 'Group A')
+    .replace(/Group B/gi, groupBName || 'Group B');
   const hasExplanationText = !!explanation.explanation_text;
 
   return (
@@ -799,7 +814,7 @@ function ExplanationCard({
             ? 'text-blue-600'
             : 'text-green-600'
         }`}>
-          {explanation.disparity_direction}
+          {friendlyDirection}
         </span>
       </div>
 
@@ -810,48 +825,58 @@ function ExplanationCard({
   );
 }
 
-// Scenario options with labels and explanations for non-experts
-const SCENARIO_OPTIONS = [
-  {
-    value: 'no_filter',
-    label: 'No Filter (Show All)',
-    description: 'Show all discovered subpopulations without any filtering. Best for initial exploration when you want to see everything.'
-  },
-  {
-    value: 'investigating_trend',
-    label: 'Investigating a Disparate Trend',
-    description: 'Find subpopulations where the disparity follows the same pattern as the overall data. For example, if Group A generally has higher outcomes than Group B, this finds subpopulations where this gap is especially pronounced.'
-  },
-  {
-    value: 'debugging_bias',
-    label: 'Debugging Bias',
-    description: 'Find subpopulations where the disparity is reversed compared to the overall pattern. For example, if Group A generally has higher outcomes, this finds subpopulations where Group B actually does better - potential hidden biases or overlooked groups.'
-  },
-  {
-    value: 'reverse_trends',
-    label: 'Discovering Reverse Trends',
-    description: 'Find subpopulations where an intervention helps one group but hurts another. These are cases where the treatment effect goes in opposite directions for different groups - critical for understanding unintended consequences.'
-  },
-] as const;
+// Helper to create friendly group names from conditions
+const getFriendlyGroupName = (group: { is_all?: boolean; conditions?: Array<{ attribute: string; operator: string; value: unknown }>; logic?: string } | null | undefined): string => {
+  if (!group) return 'Not defined';
+  if (group.is_all) return 'Everyone';
+  if (!group.conditions || group.conditions.length === 0) return 'Not defined';
 
-// Get default scenario based on dataset name
-function getDefaultScenario(datasetName?: string): ScenarioFilter {
-  if (!datasetName) return 'no_filter';
-  const name = datasetName.toLowerCase();
-  // SO dataset: Investigating disparate trends (same direction as global)
-  if (name.includes('so') || name.includes('stack overflow')) return 'investigating_trend';
-  // MEPS dataset: Debugging bias (find reversed patterns)
-  if (name.includes('meps')) return 'debugging_bias';
-  // ACS dataset: Discovering reverse trends (opposite ATE signs)
-  if (name.includes('acs')) return 'reverse_trends';
-  return 'no_filter';
-}
+  const friendlyConditions = group.conditions.map(c => {
+    const attr = String(c.attribute).toLowerCase();
+    const val = String(c.value);
+    const op = c.operator;
+
+    if (attr === 'sex' || attr === 'gender') {
+      if (op === '=' || op === '==') {
+        if (val.toLowerCase() === 'male' || val === '1' || val.toLowerCase() === 'm') return 'Males';
+        if (val.toLowerCase() === 'female' || val === '0' || val.toLowerCase() === 'f') return 'Females';
+        return val;
+      }
+      if (op === '!=' || op === '<>') {
+        if (val.toLowerCase() === 'male' || val === '1' || val.toLowerCase() === 'm') return 'non-Males';
+        if (val.toLowerCase() === 'female' || val === '0' || val.toLowerCase() === 'f') return 'non-Females';
+        return `not ${val}`;
+      }
+    }
+
+    if (attr === 'race' || attr === 'ethnicity') {
+      if (op === '=' || op === '==') return val;
+      if (op === '!=' || op === '<>') return `non-${val}`;
+    }
+
+    if (attr === 'age' || attr.includes('age')) {
+      if (op === '>') return `Age over ${val}`;
+      if (op === '>=') return `Age ${val}+`;
+      if (op === '<') return `Age under ${val}`;
+      if (op === '<=') return `Age up to ${val}`;
+      if (op === '=' || op === '==') return `Age ${val}`;
+    }
+
+    if (op === '=' || op === '==') return `${c.attribute}: ${val}`;
+    if (op === '!=' || op === '<>') return `${c.attribute} not ${val}`;
+    return `${c.attribute} ${op} ${val}`;
+  });
+
+  const connector = group.logic === 'OR' ? ' or ' : ' and ';
+  return friendlyConditions.join(connector);
+};
 
 // Main Explanations Page
 export function ExplanationsPage() {
   const {
     session,
     datasetInfo,
+    config,
     currentJob,
     setCurrentJob,
     explanations,
@@ -860,23 +885,12 @@ export function ExplanationsPage() {
     setSelectedExplanation,
     featureConfigs,
     setCurrentStep,
-    setIsLoading,
-    setError,
-    isLoading,
   } = useStore();
 
-  const [jobParams, setJobParams] = useState<{
-    k: number;
-    threshold_support: number;
-    jaccard_threshold: number;
-    scenario: ScenarioFilter;
-  }>(() => ({
-    k: 5,
-    threshold_support: 0.05,
-    jaccard_threshold: 0.55,
-    scenario: 'no_filter',
-  }));
-  const [showTrace, setShowTrace] = useState(false);
+  // Get friendly group names
+  const groupAName = getFriendlyGroupName(config?.group_a);
+  const groupBName = getFriendlyGroupName(config?.group_b);
+
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Scroll to results when explanations are loaded
@@ -885,12 +899,6 @@ export function ExplanationsPage() {
       resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [explanations]);
-
-  // Update default scenario when dataset changes
-  useEffect(() => {
-    const defaultScenario = getDefaultScenario(datasetInfo?.name);
-    setJobParams(prev => ({ ...prev, scenario: defaultScenario }));
-  }, [datasetInfo?.name]);
 
   // Poll job status
   useEffect(() => {
@@ -914,25 +922,6 @@ export function ExplanationsPage() {
 
     return () => clearInterval(pollInterval);
   }, [currentJob, setCurrentJob, setExplanations]);
-
-  const handleRunAnalysis = useCallback(async () => {
-    if (!session) return;
-
-    setIsLoading(true);
-    setError(null);
-    setExplanations([]);
-    setSelectedExplanation(null);
-
-    try {
-      const job = await api.createExDisJob(session.session_id, jobParams);
-      setCurrentJob(job);
-    } catch (err) {
-      setError('Failed to start analysis. Please check your configuration.');
-      console.error('Job creation error:', err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [session, jobParams, setCurrentJob, setExplanations, setSelectedExplanation, setIsLoading, setError]);
 
   const handleSelectExplanation = useCallback(
     async (exp: ExplanationSummary) => {
@@ -960,177 +949,30 @@ export function ExplanationsPage() {
         content="Each explanation shows a subpopulation (defined by conditions like 'Education=PhD AND Experience=10+') where the disparity between groups is particularly notable. The score indicates how significant this disparity is. You can explore each explanation in detail, see the causal path, and run what-if simulations to understand potential interventions."
       />
 
-      {/* Run Analysis Section */}
-      <div className="card">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Run ExDis Analysis</h2>
+      {/* Progress/Status Section */}
+      {currentJob && currentJob.status === 'running' && (
+        <div className="card">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Analysis Running</h2>
+          <div className="flex justify-between text-sm text-gray-600 mb-1">
+            <span>Processing...</span>
+            <span>{currentJob.progress.toFixed(0)}%</span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-2">
+            <div
+              className="bg-primary-600 h-2 rounded-full progress-bar"
+              style={{ width: `${currentJob.progress}%` }}
+            />
+          </div>
         </div>
+      )}
 
-        {/* Advanced Options - always visible */}
-        <div className="mb-4 p-4 bg-gray-50 rounded-lg space-y-4">
-            {/* Numeric parameters */}
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="label">Top-K Results</label>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400 w-4">1</span>
-                  <div className="flex-1 relative">
-                    <input
-                      type="range"
-                      min={1}
-                      max={20}
-                      step={1}
-                      value={jobParams.k}
-                      onChange={(e) =>
-                        setJobParams({ ...jobParams, k: parseInt(e.target.value) })
-                      }
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
-                      style={{
-                        background: `linear-gradient(to right, #4F46E5 0%, #4F46E5 ${((jobParams.k - 1) / 19) * 100}%, #E5E7EB ${((jobParams.k - 1) / 19) * 100}%, #E5E7EB 100%)`
-                      }}
-                    />
-                  </div>
-                  <span className="text-xs text-gray-400 w-4">20</span>
-                  <span className="ml-2 px-2 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium min-w-[40px] text-center">
-                    {jobParams.k}
-                  </span>
-                </div>
-              </div>
-              <div>
-                <label className="label">Min Support</label>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400 w-4">0%</span>
-                  <div className="flex-1 relative">
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={jobParams.threshold_support}
-                      onChange={(e) =>
-                        setJobParams({
-                          ...jobParams,
-                          threshold_support: parseFloat(e.target.value),
-                        })
-                      }
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
-                      style={{
-                        background: `linear-gradient(to right, #4F46E5 0%, #4F46E5 ${jobParams.threshold_support * 100}%, #E5E7EB ${jobParams.threshold_support * 100}%, #E5E7EB 100%)`
-                      }}
-                    />
-                  </div>
-                  <span className="text-xs text-gray-400 w-8">100%</span>
-                  <span className="ml-2 px-2 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium min-w-[120px] text-center">
-                    {(jobParams.threshold_support * 100).toFixed(0)}% ({datasetInfo ? Math.round(jobParams.threshold_support * datasetInfo.rows).toLocaleString() : 0} tuples)
-                  </span>
-                </div>
-              </div>
-              <div>
-                <label className="label">Max Jaccard Similarity</label>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400 w-4">0%</span>
-                  <div className="flex-1 relative">
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      value={jobParams.jaccard_threshold}
-                      onChange={(e) =>
-                        setJobParams({
-                          ...jobParams,
-                          jaccard_threshold: parseFloat(e.target.value),
-                        })
-                      }
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
-                      style={{
-                        background: `linear-gradient(to right, #4F46E5 0%, #4F46E5 ${jobParams.jaccard_threshold * 100}%, #E5E7EB ${jobParams.jaccard_threshold * 100}%, #E5E7EB 100%)`
-                      }}
-                    />
-                  </div>
-                  <span className="text-xs text-gray-400 w-8">100%</span>
-                  <span className="ml-2 px-2 py-1 bg-primary-100 text-primary-700 rounded text-sm font-medium min-w-[50px] text-center">
-                    {(jobParams.jaccard_threshold * 100).toFixed(0)}%
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Scenario selection with descriptions */}
-            <div>
-              <label className="label mb-2">Analysis Scenario</label>
-              <div className="grid grid-cols-2 gap-3">
-                {SCENARIO_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() =>
-                      setJobParams({
-                        ...jobParams,
-                        scenario: option.value,
-                      })
-                    }
-                    className={`text-left p-3 rounded-lg border-2 transition-all ${
-                      jobParams.scenario === option.value
-                        ? 'border-primary-500 bg-primary-50'
-                        : 'border-gray-200 hover:border-gray-300 bg-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 mb-1">
-                      <div
-                        className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                          jobParams.scenario === option.value
-                            ? 'border-primary-500'
-                            : 'border-gray-300'
-                        }`}
-                      >
-                        {jobParams.scenario === option.value && (
-                          <div className="w-2 h-2 rounded-full bg-primary-500" />
-                        )}
-                      </div>
-                      <span className="font-medium text-gray-900 text-sm">
-                        {option.label}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-600 ml-6">
-                      {option.description}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-        <button
-          onClick={handleRunAnalysis}
-          disabled={isLoading || (currentJob?.status === 'running')}
-          className="btn btn-primary"
-        >
-          {currentJob?.status === 'running' ? 'Running...' : 'Run Analysis'}
-        </button>
-
-        {/* Progress Bar */}
-        {currentJob && currentJob.status === 'running' && (
-          <div className="mt-4">
-            <div className="flex justify-between text-sm text-gray-600 mb-1">
-              <span>Processing...</span>
-              <span>{currentJob.progress.toFixed(0)}%</span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className="bg-primary-600 h-2 rounded-full progress-bar"
-                style={{ width: `${currentJob.progress}%` }}
-              />
-            </div>
-          </div>
-        )}
-
-        {currentJob?.status === 'failed' && (
-          <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+      {currentJob?.status === 'failed' && (
+        <div className="card">
+          <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
             Analysis failed: {currentJob.message || 'Unknown error'}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Results Section */}
       {explanations.length > 0 && (
@@ -1148,6 +990,8 @@ export function ExplanationsPage() {
                   isSelected={selectedExplanation?.id === exp.id}
                   onClick={() => handleSelectExplanation(exp)}
                   datasetName={datasetInfo?.name}
+                  groupAName={groupAName}
+                  groupBName={groupBName}
                 />
               ))}
             </div>
@@ -1179,7 +1023,7 @@ export function ExplanationsPage() {
                   <h4 className="font-semibold text-gray-900 mb-3">
                     Disparity Comparison
                   </h4>
-                  <DisparityChart data={selectedExplanation.disparity_data} datasetName={datasetInfo?.name} />
+                  <DisparityChart data={selectedExplanation.disparity_data} datasetName={datasetInfo?.name} groupAName={groupAName} groupBName={groupBName} outcomeColumn={config?.outcome_column || undefined} />
                 </div>
 
                 {/* Treatments */}
@@ -1246,21 +1090,6 @@ export function ExplanationsPage() {
                   }}
                 />
 
-                {/* What-If Panel */}
-                {session && (
-                  <WhatIfPanel
-                    conditions={selectedExplanation.conditions}
-                    sessionId={session.session_id}
-                    mutableFeatures={mutableFeatures}
-                    datasetName={datasetInfo?.name}
-                  />
-                )}
-
-                {/* Algorithm Trace (collapsed) */}
-                <AlgorithmTransparencyPanel
-                  showTrace={showTrace}
-                  setShowTrace={setShowTrace}
-                />
               </div>
             ) : (
               <div className="card flex items-center justify-center flex-1 min-h-[400px] text-gray-500">

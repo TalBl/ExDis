@@ -31,6 +31,73 @@ const convertDefaultToGroup = (
   };
 };
 
+// Helper to create friendly group names from conditions
+// Uses "thinking" approach to generate natural language names
+const getFriendlyGroupName = (group: GroupDefinition | null | undefined): string => {
+  if (!group) return 'Not defined';
+  if (group.is_all) return 'Everyone';
+  if (!group.conditions || group.conditions.length === 0) return 'Not defined';
+
+  const friendlyConditions = group.conditions.map(c => {
+    const attr = String(c.attribute).toLowerCase();
+    const val = String(c.value);
+    const op = c.operator;
+
+    // Handle common demographic attributes with natural language
+    if (attr === 'sex' || attr === 'gender') {
+      if (op === '=' || op === '==') {
+        if (val.toLowerCase() === 'male' || val === '1' || val.toLowerCase() === 'm') return 'Males';
+        if (val.toLowerCase() === 'female' || val === '0' || val.toLowerCase() === 'f') return 'Females';
+        return val;
+      }
+      if (op === '!=' || op === '<>') {
+        if (val.toLowerCase() === 'male' || val === '1' || val.toLowerCase() === 'm') return 'non-Males';
+        if (val.toLowerCase() === 'female' || val === '0' || val.toLowerCase() === 'f') return 'non-Females';
+        return `not ${val}`;
+      }
+    }
+
+    if (attr === 'race' || attr === 'ethnicity') {
+      if (op === '=' || op === '==') return val;
+      if (op === '!=' || op === '<>') return `non-${val}`;
+    }
+
+    if (attr === 'age' || attr.includes('age')) {
+      if (op === '>') return `Age over ${val}`;
+      if (op === '>=') return `Age ${val}+`;
+      if (op === '<') return `Age under ${val}`;
+      if (op === '<=') return `Age up to ${val}`;
+      if (op === '=' || op === '==') return `Age ${val}`;
+    }
+
+    if (attr.includes('education') || attr.includes('degree')) {
+      if (op === '=' || op === '==') return `${val} educated`;
+      if (op === '!=' || op === '<>') return `non-${val} educated`;
+    }
+
+    if (attr.includes('employ') || attr.includes('work') || attr.includes('job')) {
+      if (op === '=' || op === '==') {
+        if (val.toLowerCase() === 'yes' || val === '1') return 'Employed';
+        if (val.toLowerCase() === 'no' || val === '0') return 'Unemployed';
+        return val;
+      }
+    }
+
+    // Default: create a readable format
+    if (op === '=' || op === '==') return `${c.attribute}: ${val}`;
+    if (op === '!=' || op === '<>') return `${c.attribute} not ${val}`;
+    if (op === '>') return `${c.attribute} > ${val}`;
+    if (op === '>=') return `${c.attribute} >= ${val}`;
+    if (op === '<') return `${c.attribute} < ${val}`;
+    if (op === '<=') return `${c.attribute} <= ${val}`;
+
+    return `${c.attribute} ${op} ${val}`;
+  });
+
+  const connector = group.logic === 'OR' ? ' or ' : ' and ';
+  return friendlyConditions.join(connector);
+};
+
 // Check if a row matches a group definition
 const rowMatchesGroup = (
   row: Record<string, unknown>,
@@ -92,6 +159,9 @@ export function FeaturesPage() {
     setIsLoading,
     setError,
     isLoading,
+    analysisParams,
+    setAnalysisParams,
+    swapGroups,
   } = useStore();
 
   // Initialize outcome from defaults or existing config
@@ -199,6 +269,13 @@ export function FeaturesPage() {
   const groupBValid = groupB.is_all || groupB.conditions.some((c) => c.attribute && c.value);
   const isConfigValid = outcomeColumn && groupAValid && groupBValid;
 
+  // Handle swapping groups locally
+  const handleSwapGroups = useCallback(() => {
+    const tempA = groupA;
+    setGroupA(groupB);
+    setGroupB(tempA);
+  }, [groupA, groupB]);
+
   // Get columns used in groups
   const getGroupColumns = (group: GroupDefinition): string[] => {
     if (group.is_all) return [];
@@ -232,57 +309,32 @@ export function FeaturesPage() {
       {/* Two-column layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* LEFT SIDE - Configuration */}
-        <div className="space-y-4">
-          {/* Dataset Info Banner */}
-          {datasetInfo && (
-            <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="font-medium text-gray-900">{datasetInfo.name}</h4>
-                  <p className="text-sm text-gray-600">
-                    {datasetInfo.rows.toLocaleString()} rows × {datasetInfo.columns} columns
-                  </p>
-                </div>
-                {datasetDefaults && (
-                  <span className="tag tag-blue text-xs">Paper Dataset</span>
-                )}
-              </div>
-            </div>
-          )}
-
+        <div className="space-y-3">
           {/* Outcome Configuration */}
-          <div className="card">
-            <h2 className="text-lg font-semibold text-gray-900 mb-3">
+          <div className="card p-3">
+            <h2 className="text-sm font-semibold text-gray-900 mb-2">
               1. Outcome Variable
             </h2>
-            <div>
-              <label className="label flex items-center space-x-2">
-                <span>Select Outcome</span>
-                <Tooltip content="The numeric variable you want to compare between groups">
-                  <span className="text-gray-400 cursor-help text-sm">?</span>
-                </Tooltip>
-              </label>
-              <select
-                value={outcomeColumn}
-                onChange={(e) => setOutcomeColumn(e.target.value)}
-                className="select w-full"
-              >
-                <option value="">Select outcome column...</option>
-                {datasetInfo?.numeric_columns?.map((col) => (
-                  <option key={col} value={col}>
-                    {col}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <select
+              value={outcomeColumn}
+              onChange={(e) => setOutcomeColumn(e.target.value)}
+              className="select w-full text-sm"
+            >
+              <option value="">Select outcome column...</option>
+              {datasetInfo?.numeric_columns?.map((col) => (
+                <option key={col} value={col}>
+                  {col}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Group Definitions */}
-          <div className="card">
-            <h2 className="text-lg font-semibold text-gray-900 mb-3">
+          <div className="card p-3">
+            <h2 className="text-sm font-semibold text-gray-900 mb-2">
               2. Define Groups
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <GroupConditionBuilder
                 label="Group A"
                 group={groupA}
@@ -303,16 +355,14 @@ export function FeaturesPage() {
           </div>
 
           {/* Feature Mutability */}
-          <div className="card">
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+          <div className="card p-3">
+            <h2 className="text-sm font-semibold text-gray-900 mb-1">
               3. Feature Mutability
             </h2>
-            <p className="text-xs text-gray-600 mb-2">
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-blue-100 text-blue-700">🔧 Mutable</span> = can change
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-gray-100 text-gray-600 ml-2">🔒 Immutable</span> = cannot change
+            <p className="text-xs text-gray-500 mb-2">
+              <span className="text-blue-600">🔧</span> = can change, <span className="text-gray-500">🔒</span> = cannot change
             </p>
-
-            <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-1">
+            <div className="flex flex-wrap gap-1 max-h-24 overflow-y-auto">
               {featureConfigs
                 .filter((f) => {
                   if (f.name === outcomeColumn) return false;
@@ -333,6 +383,98 @@ export function FeaturesPage() {
                     {feature.mutability === 'mutable' ? '🔧' : '🔒'} {feature.name}
                   </button>
                 ))}
+            </div>
+          </div>
+
+          {/* Analysis Parameters */}
+          <div className="card p-3">
+            <h2 className="text-sm font-semibold text-gray-900 mb-2">
+              4. Analysis Parameters
+            </h2>
+            <div className="space-y-2">
+              {/* Top-K Results */}
+              <div className="flex items-center gap-2">
+                <label className="text-xs text-gray-600 w-20">Top-K</label>
+                <input
+                  type="range"
+                  min={1}
+                  max={20}
+                  step={1}
+                  value={analysisParams.k}
+                  onChange={(e) => setAnalysisParams({ k: parseInt(e.target.value) })}
+                  className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
+                />
+                <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded text-xs font-medium w-8 text-center">
+                  {analysisParams.k}
+                </span>
+              </div>
+
+              {/* Min Support */}
+              <div className="flex items-center gap-2">
+                <label className="text-xs text-gray-600 w-20">Min Support</label>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={analysisParams.threshold_support}
+                  onChange={(e) => setAnalysisParams({ threshold_support: parseFloat(e.target.value) })}
+                  className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
+                />
+                <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded text-xs font-medium w-12 text-center">
+                  {(analysisParams.threshold_support * 100).toFixed(0)}%
+                </span>
+              </div>
+
+              {/* Max Jaccard */}
+              <div className="flex items-center gap-2">
+                <label className="text-xs text-gray-600 w-20">Max Jaccard</label>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={analysisParams.jaccard_threshold}
+                  onChange={(e) => setAnalysisParams({ jaccard_threshold: parseFloat(e.target.value) })}
+                  className="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
+                />
+                <span className="px-2 py-0.5 bg-primary-100 text-primary-700 rounded text-xs font-medium w-12 text-center">
+                  {(analysisParams.jaccard_threshold * 100).toFixed(0)}%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Comparison Direction */}
+          <div className="card p-3">
+            <h2 className="text-sm font-semibold text-gray-900 mb-2">
+              5. Comparison Direction
+            </h2>
+            <div className="flex items-center gap-2">
+              {/* Group A */}
+              <div className="flex-1 p-2 bg-green-50 border border-green-200 rounded-lg">
+                <div className="text-xs text-green-800 font-semibold">
+                  {getFriendlyGroupName(groupA)}
+                </div>
+              </div>
+
+              {/* Direction indicator and swap button */}
+              <div className="flex flex-col items-center">
+                <div className="text-lg font-bold text-gray-500">&gt;</div>
+                <button
+                  onClick={handleSwapGroups}
+                  className="px-3 py-1 text-xs font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition-colors"
+                >
+                  ⇄ Swap
+                </button>
+              </div>
+
+              {/* Group B */}
+              <div className="flex-1 p-2 bg-purple-50 border border-purple-200 rounded-lg">
+                <div className="text-xs text-purple-800 font-semibold">
+                  {getFriendlyGroupName(groupB)}
+                </div>
+              </div>
             </div>
           </div>
         </div>
